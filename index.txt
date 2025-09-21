@@ -1,0 +1,60 @@
+# Problem 1: Sum of Distinct Elements from Two Sets using Arrays
+
+def sum_of_distinct_elements(arr1, arr2):
+    sum_distinct = 0
+    # Combine both arrays
+    combined = arr1 + arr2
+    # Find elements that appear only once (distinct)
+    for x in combined:
+        if (x not in arr1 or x not in arr2):
+            if combined.count(x) == 1:
+                sum_distinct += x
+    return sum_distinct
+
+# Example usage:
+set1 = [3, 1, 7, 9]
+set2 = [2, 4, 1, 9, 3]
+print("Sum of distinct elements:", sum_of_distinct_elements(set1, set2))  # Output: 13
+
+
+# Problem 2: Dot Product and Orthogonality
+
+# Procedure version (modifies ps by reference)
+def dot_product_proc(v1, v2, ps):
+    ps[0] = 0
+    for i in range(len(v1)):
+        ps[0] += v1[i] * v2[i]
+
+# Function version (returns value)
+def dot_product_func(v1, v2):
+    result = 0
+    for i in range(len(v1)):
+        result += v1[i] * v2[i]
+    return result
+
+# Check orthogonality for n pairs using procedure
+def check_orthogonal_proc(vectors1, vectors2):
+    for i in range(len(vectors1)):
+        ps = [0]
+        dot_product_proc(vectors1[i], vectors2[i], ps)
+        if ps[0] == 0:
+            print(f"Pair {i+1} is orthogonal.")
+        else:
+            print(f"Pair {i+1} is not orthogonal.")
+
+# Check orthogonality for n pairs using function
+def check_orthogonal_func(vectors1, vectors2):
+    for i in range(len(vectors1)):
+        ps = dot_product_func(vectors1[i], vectors2[i])
+        if ps == 0:
+            print(f"Pair {i+1} is orthogonal.")
+        else:
+            print(f"Pair {i+1} is not orthogonal.")
+
+# Example usage:
+v1 = [[1, 2], [3, 4]]
+v2 = [[-2, 1], [4, -3]]
+print("\nUsing procedure:")
+check_orthogonal_proc(v1, v2)
+print("\nUsing function:")
+check_orthogonal_func(v1, v2)
